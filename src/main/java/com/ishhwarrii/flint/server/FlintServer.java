@@ -1,11 +1,13 @@
 package com.ishhwarrii.flint.server;
 
 import com.ishhwarrii.flint.command.RequestHandler;
+import com.ishhwarrii.flint.protocol.RespEncoder;
+import com.ishhwarrii.flint.protocol.RespValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.PrintWriter;
+import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
@@ -38,12 +40,13 @@ public class FlintServer {
     private void serve(Socket client) throws IOException {
         BufferedReader in = new BufferedReader(
                 new InputStreamReader(client.getInputStream(), StandardCharsets.UTF_8));
-        PrintWriter out = new PrintWriter(client.getOutputStream(), true, StandardCharsets.UTF_8);
+        OutputStream out = client.getOutputStream();
 
         String line;
         while ((line = in.readLine()) != null) {
-            String response = handler.handle(line);
-            out.println(response == null ? "(nil)" : response);
+            RespValue response = handler.handle(line);
+            out.write(RespEncoder.encode(response));
+            out.flush();
         }
     }
 }
