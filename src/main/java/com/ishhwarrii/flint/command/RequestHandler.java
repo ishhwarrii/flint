@@ -1,5 +1,6 @@
 package com.ishhwarrii.flint.command;
 
+import com.ishhwarrii.flint.protocol.CommandParser;
 import com.ishhwarrii.flint.protocol.RespValue;
 
 import java.util.List;
@@ -19,7 +20,10 @@ public class RequestHandler {
         } catch (IllegalArgumentException e) {
             return new RespValue.ErrorReply("ERR " + e.getMessage());
         }
+        return handle(tokens);
+    }
 
+    public RespValue handle(List<String> tokens) {
         if (tokens.isEmpty()) {
             return new RespValue.ErrorReply("ERR empty command");
         }

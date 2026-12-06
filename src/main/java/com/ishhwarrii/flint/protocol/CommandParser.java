@@ -1,4 +1,4 @@
-package com.ishhwarrii.flint.command;
+package com.ishhwarrii.flint.protocol;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,3 +47,4 @@ public final class CommandParser {
         return tokens;
     }
 }
+

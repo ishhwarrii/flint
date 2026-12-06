@@ -1,16 +1,16 @@
 package com.ishhwarrii.flint.server;
 
 import com.ishhwarrii.flint.command.RequestHandler;
+import com.ishhwarrii.flint.protocol.ProtocolException;
+import com.ishhwarrii.flint.protocol.RespDecoder;
 import com.ishhwarrii.flint.protocol.RespEncoder;
 import com.ishhwarrii.flint.protocol.RespValue;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 public class FlintServer {
 
@@ -38,14 +38,23 @@ public class FlintServer {
     }
 
     private void serve(Socket client) throws IOException {
-        BufferedReader in = new BufferedReader(
-                new InputStreamReader(client.getInputStream(), StandardCharsets.UTF_8));
+        RespDecoder decoder = new RespDecoder(client.getInputStream());
         OutputStream out = client.getOutputStream();
 
-        String line;
-        while ((line = in.readLine()) != null) {
-            RespValue response = handler.handle(line);
-            out.write(RespEncoder.encode(response));
+        while (true) {
+            List<String> command;
+            try {
+                command = decoder.readCommand();
+            } catch (ProtocolException e) {
+                out.write(RespEncoder.encode(
+                        new RespValue.ErrorReply("ERR Protocol error: " + e.getMessage())));
+                out.flush();
+                return;
+            }
+            if (command == null) {
+                return;
+            }
+            out.write(RespEncoder.encode(handler.handle(command)));
             out.flush();
         }
     }
