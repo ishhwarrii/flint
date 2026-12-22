@@ -2,7 +2,23 @@
 
 A Redis-inspired in-memory key-value database, built from scratch in Java.
 
-**Status:** Early development — project setup complete, core storage engine in progress.
+## Status
+
+Early development. The core commands work over a plain-text TCP connection.
+
+**Done**
+- In-memory key-value storage
+- `SET`, `GET`, `DEL`, `EXISTS` commands
+- Quote-aware command parsing
+- Single-client TCP server on port 6380
+- RESP reply encoder (not yet used by the server)
+
+**Planned**
+- RESP request parsing and server integration
+- Multiple concurrent clients
+- Key expiry (TTL)
+- LRU eviction
+- Snapshot persistence
 
 ## About
 
@@ -12,4 +28,4 @@ It is not intended to be production-ready or performance-equivalent to Redis.
 
 ## License
 
-MIT
+Released under the [MIT License](LICENSE).
