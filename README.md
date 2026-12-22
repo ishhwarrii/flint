@@ -26,6 +26,27 @@ Flint is a learning project implementing a simplified in-memory
 key-value store with a custom TCP server and protocol, inspired by Redis.
 It is not intended to be production-ready or performance-equivalent to Redis.
 
+## Getting started
+
+Requires JDK 25 and Maven.
+
+```bash
+mvn test
+mvn compile
+java -cp target/classes com.ishhwarrii.flint.Main
+```
+
+Then connect from another terminal with `ncat localhost 6380`:
+
+```
+SET name "Flint KV"
+OK
+GET name
+Flint KV
+DEL name
+1
+```
+
 ## License
 
 Released under the [MIT License](LICENSE).
