@@ -1,5 +1,6 @@
 package com.ishhwarrii.flint.command;
 
+import com.ishhwarrii.flint.protocol.RespValue;
 import com.ishhwarrii.flint.storage.Database;
 
 import java.util.HashMap;
@@ -24,12 +25,11 @@ public class CommandDispatcher {
         commands.put(name, command);
     }
 
-    public String dispatch(String commandName, List<String> args) {
+    public RespValue dispatch(String commandName, List<String> args) {
         Command command = commands.get(commandName.toUpperCase(Locale.ROOT));
         if (command == null) {
-            return "ERR unknown command '" + commandName + "'";
+            return new RespValue.ErrorReply("ERR unknown command '" + commandName + "'");
         }
         return command.execute(database, args);
     }
 }
-

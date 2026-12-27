@@ -1,4 +1,4 @@
-package com.ishhwarrii.flint.command;
+package com.ishhwarrii.flint.protocol;
 
 import org.junit.jupiter.api.Test;
 
@@ -43,3 +43,4 @@ public class CommandParserTest {
                 () -> CommandParser.parse("SET name \"Ishwari"));
     }
 }
+

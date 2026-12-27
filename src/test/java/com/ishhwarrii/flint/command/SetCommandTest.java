@@ -1,5 +1,6 @@
 package com.ishhwarrii.flint.command;
 
+import com.ishhwarrii.flint.protocol.RespValue;
 import com.ishhwarrii.flint.storage.Database;
 import org.junit.jupiter.api.Test;
 
@@ -15,9 +16,9 @@ public class SetCommandTest {
     public void execute_validArgs_storesValueAndReturnsOk() {
         Database db = new Database();
 
-        String response = command.execute(db, List.of("name", "Ishwari"));
+        RespValue response = command.execute(db, List.of("name", "Ishwari"));
 
-        assertEquals("OK", response);
+        assertEquals(new RespValue.SimpleString("OK"), response);
         assertEquals("Ishwari", db.get("name"));
     }
 
@@ -25,9 +26,9 @@ public class SetCommandTest {
     public void execute_tooFewArgs_returnsErrorAndStoresNothing() {
         Database db = new Database();
 
-        String response = command.execute(db, List.of("name"));
+        RespValue response = command.execute(db, List.of("name"));
 
-        assertEquals("ERR wrong number of arguments for 'SET' command", response);
+        assertEquals(new RespValue.ErrorReply("ERR wrong number of arguments for 'SET' command"), response);
         assertFalse(db.exists("name"));
     }
 
@@ -35,8 +36,8 @@ public class SetCommandTest {
     public void execute_tooManyArgs_returnsError() {
         Database db = new Database();
 
-        String response = command.execute(db, List.of("name", "Ishwari", "extra"));
+        RespValue response = command.execute(db, List.of("name", "Ishwari", "extra"));
 
-        assertEquals("ERR wrong number of arguments for 'SET' command", response);
+        assertEquals(new RespValue.ErrorReply("ERR wrong number of arguments for 'SET' command"), response);
     }
 }
